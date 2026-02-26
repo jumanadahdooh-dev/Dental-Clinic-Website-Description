@@ -1,0 +1,370 @@
+/* ============ Dental Digital Theme ============ */
+:root{
+  --bg: #F6F7F8;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+
+  --primary: #0E7A5F;      /* أخضر طبي */
+  --primary-700:#0B624C;
+  --primary-50:#E8F5F1;
+
+  --dark: #083B2F;         /* فوتر/بلوك غامق */
+  --border: #E7EAEE;
+
+  --shadow: 0 12px 30px rgba(2, 24, 18, 0.08);
+  --shadow-soft: 0 10px 22px rgba(2, 24, 18, 0.06);
+
+  --radius: 22px;
+  --radius-sm: 14px;
+  --container: 1160px;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: "Cairo", system-ui, -apple-system, Segoe UI, Arial;
+  background: var(--bg);
+  color: var(--text);
+  direction: rtl;
+}
+
+.container{
+  max-width: var(--container);
+  margin-inline:auto;
+  padding-inline: 18px;
+}
+
+.section{ padding: 70px 0; }
+
+.h1{font-size: clamp(28px, 3vw, 44px); line-height: 1.15; margin:0 0 12px;}
+.p{color: var(--muted); margin:0; line-height:1.9; font-size: 16px;}
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  gap:10px;
+  padding: 14px 22px;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  font-weight: 800;
+  cursor:pointer;
+  text-decoration:none;
+  transition: .2s ease;
+}
+.btn-primary{
+  background: var(--primary);
+  color:#fff;
+  box-shadow: 0 10px 18px rgba(14,122,95,.22);
+}
+.btn-primary:hover{ background: var(--primary-700); transform: translateY(-1px); }
+
+.btn-ghost{
+  background: #fff;
+  border-color: var(--border);
+  color: var(--text);
+}
+.btn-ghost:hover{ border-color: #cfd6df; transform: translateY(-1px); }
+
+.card{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+
+.grid{
+  display:grid;
+  gap: 18px;
+}
+@media (min-width: 900px){
+  .grid-2{ grid-template-columns: 1.1fr .9fr; }
+  .grid-3{ grid-template-columns: repeat(3, 1fr); }
+}
+
+/* صور داخل الكروت */
+.img-cover{ width:100%; height:100%; object-fit: cover; border-radius: inherit; }
+
+/* شارات/أرقام */
+.kpi{
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color:#fff;
+}
+.kpi b{ font-size: 22px; display:block; }
+.kpi span{ color: rgba(255,255,255,.75); font-size: 13px; }
+
+/* فورم */
+.input, .select, .textarea{
+  width:100%;
+  padding: 14px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background:#fff;
+  outline:none;
+  transition: .15s ease;
+  font-family: inherit;
+}
+.textarea{ min-height: 120px; resize: vertical; }
+.input:focus, .select:focus, .textarea:focus{
+  border-color: rgba(14,122,95,.55);
+  box-shadow: 0 0 0 4px rgba(14,122,95,.12);
+}
+.label{ font-weight: 800; font-size: 13px; margin-bottom: 8px; display:block; color:#111827; }
+
+.hero{
+  padding: 62px 0 38px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(900px 400px at 90% 10%, rgba(14,122,95,.14), transparent 60%),
+    radial-gradient(700px 380px at 10% 20%, rgba(8,59,47,.10), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+}
+
+.hero__wrap{ align-items: center; }
+.hero__badge{
+  display:inline-flex;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--primary-50);
+  color: var(--primary-700);
+  font-weight: 900;
+  border: 1px solid rgba(14,122,95,.18);
+  margin-bottom: 14px;
+}
+
+.hero__cta{ display:flex; gap:12px; flex-wrap:wrap; margin-top: 18px; }
+
+.hero__media{
+  padding: 12px;
+  border-radius: 28px;
+  position: relative;
+  overflow:hidden;
+}
+
+/* Overlay فوق الصورة لتصير “طبية/راقية” */
+.hero__media::after{
+  content:"";
+  position:absolute; inset:12px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(8,59,47,.35), rgba(14,122,95,.08));
+  pointer-events:none;
+}
+
+/* أرقام صغيرة تحت الـ CTA */
+.hero__mini{
+  display:flex; gap:12px; flex-wrap:wrap;
+  margin-top: 18px;
+}
+.mini{
+  background:#fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow-soft);
+  min-width: 150px;
+}
+.mini b{ display:block; font-size:18px; }
+.mini span{ color: var(--muted); font-size:13px; }
+
+.contact{
+  padding: 26px;
+  border-radius: 28px;
+}
+.contact__grid{
+  display:grid;
+  gap: 18px;
+  align-items:center;
+}
+@media (min-width: 980px){
+  .contact__grid{
+    grid-template-columns: 1.15fr .85fr;
+  }
+}
+.contact__text{
+  padding: 16px 10px;
+}
+
+
+/* ================= HEADER ================= */
+header{
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255,255,255,.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 28px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+header strong{
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--primary);
+}
+
+header nav{
+  display:flex;
+  align-items:center;
+  gap: 18px;
+}
+
+header nav a{
+  color: var(--text);
+  font-weight: 700;
+  text-decoration:none;
+  padding: 8px 6px;
+  position: relative;
+}
+
+header nav a:not(.btn)::after{
+  content:"";
+  position:absolute;
+  right:0; left:0; bottom:-6px;
+  height:2px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transition:.25s;
+}
+
+header nav a:not(.btn):hover::after{
+  transform: scaleX(1);
+}
+
+/* ================= SECTIONS ================= */
+section h2{
+  text-align:center;
+  font-size: 34px;
+  margin-bottom: 34px;
+}
+
+.fade-up{
+  opacity:0;
+  transform: translateY(40px);
+  transition: all .8s ease;
+}
+.fade-up.show{
+  opacity:1;
+  transform: translateY(0);
+}
+
+/* ================= BOX / CARDS ================= */
+.box{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: var(--shadow-soft);
+  text-align:center;
+  transition:.3s ease;
+}
+
+.box:hover{
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+}
+
+.box img{
+  width:100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 14px;
+}
+
+.box p{
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* ================= GRIDS ================= */
+#why .grid,
+#services .grid,
+#faq .grid{
+  max-width: var(--container);
+  margin: auto;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+/* ================= FEATURE SECTION ================= */
+.feature{
+  max-width: var(--container);
+  margin:auto;
+  display:grid;
+  gap: 24px;
+  grid-template-columns: 1fr 1fr;
+  align-items:center;
+}
+
+.feature img{
+  width:100%;
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+}
+
+.feature ul{
+  padding-right: 20px;
+  color: var(--muted);
+  line-height: 2;
+}
+
+.feature li{
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.feature li::before{
+  content:"✔";
+  color: var(--primary);
+  font-weight:900;
+  margin-left: 8px;
+}
+
+/* ================= WHY US BLOCK ================= */
+section[style*="background:#f4faf9"]{
+  background:
+    linear-gradient(180deg, #f4faf9 0%, #ffffff 100%);
+}
+
+/* ================= FAQ ================= */
+#faq .box{
+  text-align:right;
+  font-weight:700;
+}
+
+#faq small{
+  display:block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-weight:400;
+}
+
+/* ================= CONTACT FORM ================= */
+.contact{
+  background:
+    radial-gradient(600px 300px at 90% 0%, rgba(14,122,95,.08), transparent 60%),
+    #fff;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  background: var(--dark);
+  color:#fff;
+  text-align:center;
+  padding: 26px;
+  font-size: 14px;
+  margin-top: 60px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px){
+  .hero__wrap{ grid-template-columns: 1fr; }
+  .feature{ grid-template-columns: 1fr; }
+  header nav{ flex-wrap: wrap; gap: 10px; }
+}

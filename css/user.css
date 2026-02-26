@@ -1,0 +1,202 @@
+/* ====== Dashboard Layout (إضافات فوق ثيم لازورد) ====== */
+body{
+  background: var(--bg);
+}
+
+/* Top Bar */
+.topbar{
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255,255,255,.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar__inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 14px;
+  padding: 14px 0;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.brand__logo{
+  width: 40px; height:40px;
+  border-radius: 14px;
+  background: rgba(14,122,95,.12);
+  border: 1px solid rgba(14,122,95,.22);
+  display:flex; align-items:center; justify-content:center;
+  font-weight: 900;
+  color: var(--primary-700);
+}
+.brand__txt strong{display:block; color: var(--primary); font-size:18px;}
+.brand__txt span{display:block; color: var(--muted); font-weight:800; font-size:12px;}
+
+.userchip{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background:#fff;
+}
+.userchip b{font-size:14px;}
+.userchip span{font-size:12px; color: var(--muted); font-weight:800;}
+
+.logout-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding: 12px 14px;
+  border-radius: 16px;
+  text-decoration:none;
+  font-weight: 900;
+  background: rgba(198,40,40,.10);
+  border: 1px solid rgba(198,40,40,.22);
+  color:#b42318;
+  transition:.2s;
+}
+.logout-btn:hover{ transform: translateY(-1px); background: rgba(198,40,40,.14); }
+
+/* Hero */
+.dash-hero{
+  padding: 34px 0 12px;
+  background:
+    radial-gradient(900px 420px at 90% 10%, rgba(14,122,95,.16), transparent 60%),
+    radial-gradient(700px 380px at 10% 20%, rgba(8,59,47,.10), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+  border-bottom: 1px solid var(--border);
+}
+.dash-hero__wrap{
+  display:grid;
+  gap: 16px;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: stretch;
+}
+@media (max-width: 980px){
+  .dash-hero__wrap{ grid-template-columns: 1fr; }
+}
+.hero-card{
+  padding: 20px;
+  border-radius: 28px;
+}
+.hero-card h1{
+  margin:0 0 8px;
+  font-size: 30px;
+}
+.hero-card p{
+  margin:0;
+  color: var(--muted);
+  line-height: 1.9;
+}
+.kpis{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+@media (max-width: 520px){
+  .kpis{ grid-template-columns: 1fr; }
+}
+.kpi2{
+  background:#fff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow-soft);
+}
+.kpi2 b{display:block; font-size:16px;}
+.kpi2 span{display:block; color: var(--muted); font-weight:800; font-size:12px; margin-top:4px;}
+
+.main{
+  padding: 26px 0 70px;
+}
+.grid2{
+  display:grid;
+  gap: 18px;
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 980px){
+  .grid2{ grid-template-columns: 1fr; }
+}
+.block{
+  padding: 18px;
+  border-radius: 28px;
+}
+.block h2{
+  margin:0 0 14px;
+  font-size: 22px;
+}
+.small{
+  color: var(--muted);
+  font-weight:800;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+/* Form داخل البلوك */
+.form-grid{
+  display:grid;
+  gap: 12px;
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 720px){
+  .form-grid{ grid-template-columns: 1fr; }
+}
+.form-actions{
+  margin-top: 12px;
+  display:flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.btn-save{
+  width: 100%;
+}
+
+/* Table */
+.table-wrap{
+  overflow:auto;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+}
+table{
+  width:100%;
+  border-collapse: collapse;
+  background:#fff;
+  min-width: 720px;
+}
+th, td{
+  padding: 12px 12px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+th{
+  background: #F9FAFB;
+  font-weight: 900;
+}
+tr:hover td{ background: rgba(14,122,95,.05); }
+
+.status{
+  display:inline-flex;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 12px;
+  border: 1px solid rgba(14,122,95,.22);
+  background: rgba(14,122,95,.10);
+  color: var(--primary-700);
+}
+.status.pending{ border-color: rgba(245,158,11,.30); background: rgba(245,158,11,.12); color:#92400e; }
+.status.confirmed{ border-color: rgba(14,122,95,.25); background: rgba(14,122,95,.10); color: var(--primary-700); }
+.status.completed{ border-color: rgba(59,130,246,.25); background: rgba(59,130,246,.10); color:#1d4ed8; }
+.status.canceled{ border-color: rgba(198,40,40,.25); background: rgba(198,40,40,.10); color:#b42318; }
+
+.price{
+  font-weight: 900;
+}
